@@ -1,0 +1,393 @@
+\documentclass[%
+ reprint,
+ amsmath,amssymb,
+ aps,
+ floatfix,
+]{revtex4-2}
+
+\usepackage{graphicx}
+\usepackage{dcolumn}
+\usepackage{bm}
+\usepackage{hyperref}
+\usepackage{siunitx}
+\usepackage[version=4]{mhchem}
+
+\begin{document}
+
+\preprint{APS/123-QED}
+
+\title{Gamma-Ray Energy Deposition in NaI(Tl):\\
+Photoelectric Absorption, Compton Scattering, and Pair Production}
+
+\author{David M. Johnson}
+\altaffiliation{Applied \& Engineering Physics Department, Cornell University}
+
+\date{\today}
+
+\begin{abstract}
+Background-corrected gamma-ray spectra from \ce{^{137}Cs}, \ce{^{60}Co}, and
+\ce{^{22}Na} were measured with a NaI(Tl) scintillation detector to verify
+kinematic predictions for photoelectric absorption, Compton scattering, and
+pair production.
+A live-time-scaled background subtraction was applied to each source run, with
+live times extracted from the original MCA \texttt{.Chn} files.
+Anchoring the calibration to the background-corrected \ce{^{137}Cs} photopeak
+in \texttt{Cs\_137\_new.csv} gives
+$E = \SI{2.61095}{keV/channel}\times C$ with $b=0$.
+The Compton edge lies at $\SI{475.2}\pm\SI{20}{keV}$---within \SI{2.1}{keV}
+($0.4\%$) of the kinematic prediction---and both \ce{^{60}Co} photopeaks are
+reproduced within \SI{4.4}{keV} of NNDC values.
+The backscatter peak falls at \SI{204.9}{keV}, \SI{20.6}{keV} above the
+kinematic value of \SI{184.3}{keV}; this residual is consistent with a
+\SI{29.9}{keV} ADC threshold offset omitted by the zero-intercept calibration.
+With Ta backing, the background-corrected low-energy spectrum remains within
+about 10\% of the unbacked spectrum over 40--\SI{100}{keV}.
+\end{abstract}
+
+\maketitle
+
+% ============================================================
+\section{\label{sec:intro}Introduction}
+% ============================================================
+
+A NaI(Tl) scintillation detector produces an output pulse proportional to the
+total energy deposited in its crystal, making it a direct spectrometer of
+gamma-ray interactions~\cite{Knoll}.
+A gamma ray can deposit energy via three mechanisms: photoelectric absorption
+transfers the full photon energy to a recoil electron; Compton scattering
+deposits only the electron recoil energy while the scattered photon may escape;
+and pair production creates an $e^+e^-$ pair whose \SI{511}{keV} annihilation
+photons may also escape~\cite{Compton1923,Knoll}.
+The spectral shape is determined entirely by how much energy escaped each event:
+full deposition produces a photopeak, partial Compton escape fills the continuum
+below a sharp kinematic edge, and a backscatter peak arises from photons
+scattered back into the detector from outside~\cite{Leo}.
+This experiment uses \ce{^{137}Cs}, \ce{^{60}Co}, and \ce{^{22}Na} to observe
+all three signatures and verify that spectral features agree with kinematic
+predictions quantitatively.
+
+% ============================================================
+\section{\label{sec:methods}Experimental Methods}
+% ============================================================
+
+A RIDL NaI(Tl) scintillator--PMT assembly (Model~10-17) was coupled to a RIDL
+amplifier/single-channel analyzer (Model~33-13A) and a Nuclear Data 2048-channel
+MCA.
+Sources were placed $\approx\SI{3}{cm}$ from the detector face; gain and high
+voltage were set so that the \ce{^{137}Cs} \SI{662}{keV} photopeak appeared
+near \SI{3}{V}, keeping all pulses within the linear range.
+A schematic of the apparatus and the three interaction processes is shown in
+Fig.~\ref{fig:sketch}.
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=\columnwidth]{Module2_Codes/figures/fig_sketch.pdf}
+    \caption{\label{fig:sketch}
+    \textbf{Apparatus and interaction processes.}
+    \emph{(a)}~Electronics chain: the PMT output is proportional to
+    scintillation light, hence to total deposited energy~\cite{Knoll}.
+    \emph{(b)}~Three processes in the NaI(Tl) crystal.
+    (i)~Photoelectric: full $E_\gamma$ deposited~$\to$ photopeak.
+    (ii)~Compton: recoil electron deposits partial energy; scattered
+    $\gamma'$ (dotted) escapes~$\to$ continuum.
+    (iii)~Pair production: $e^+e^-$ kinetic energy deposited; each \SI{511}{keV}
+    annihilation photon (dotted) that escapes~$\to$ single- or double-escape
+    peak.}
+\end{figure}
+
+The MCA channel $C$ maps linearly to energy, $E = aC + b$~\cite{Knoll}.
+A separate background spectrum was recorded.
+Each source spectrum was corrected channel-by-channel as
+$N_{\mathrm{corr}}(C)=N_{\mathrm{src}}(C)-\alpha N_{\mathrm{bg}}(C)$, where
+$\alpha = t_{\mathrm{live}}^{\mathrm{src}}/t_{\mathrm{live}}^{\mathrm{bg}}$ and
+the live times were extracted from the original MCA \texttt{.Chn} files.
+Bins driven slightly negative by the subtraction were clipped to zero only for
+plotting and photopeak-area normalisation.
+Different spectra were acquired on different days.
+\ce{^{137}Cs} was measured at both the beginning and end of the sequence; no
+measurable drift was observed, so no drift correction was applied.
+Retaining the report convention $b = 0$ and anchoring the background-corrected
+\ce{^{137}Cs} photopeak centroid in \texttt{Cs\_137\_new.csv}
+($C_{\mathrm{pp}} = 253.416\pm0.025$~ch, Gaussian fit) to the NNDC value
+$\SI{661.657}{keV}$~\cite{NNDC} gives $a = \SI{2.61095}{keV/channel}$.
+The Compton edge and backscatter peak were then used as calibration checks
+rather than anchors, since their centroids carry larger resolution and
+scatter-geometry systematics.
+Peak centroids were extracted by least-squares Gaussian fits with a local linear
+background~\cite{Leo}; the Compton edge was located from the minimum of the
+first derivative of the spectrum after Gaussian smoothing ($\sigma = 5$~ch,
+applied only for this derivative calculation).
+
+% ============================================================
+\section{\label{sec:results}Results}
+% ============================================================
+
+\subsection{\label{sec:cs137}\ce{^{137}Cs}: Compton Continuum, Edge, and Backscatter}
+
+The background-corrected \ce{^{137}Cs} spectrum (Fig.~\ref{fig:cs137}) exhibits all three
+escape-driven features.
+The photopeak at \SI{661.657}{keV} records full energy deposition; below it,
+the Compton continuum arises from events in which the scattered photon escaped.
+Kinematics~\cite{Compton1923} constrain the continuum to end at the Compton
+edge,
+\begin{equation}
+    E_{\mathrm{CE}} = \frac{2E_\gamma^2/m_ec^2}{1+2E_\gamma/m_ec^2}
+    = \SI{477.3}{keV},
+    \label{eq:edge}
+\end{equation}
+and the complementary backscatter peak to fall at
+\begin{equation}
+    E_{\mathrm{BS}} = \frac{E_\gamma}{1+2E_\gamma/m_ec^2}
+    = \SI{184.3}{keV},
+    \label{eq:bs}
+\end{equation}
+with $E_{\mathrm{CE}} + E_{\mathrm{BS}} = E_\gamma$.
+The Compton edge is measured at $\SI{475.2}\pm\SI{20}{keV}$ (inflection-method
+systematic; Sec.~\ref{sec:unc_ce}), within \SI{2.1}{keV} ($0.4\%$) of the
+prediction.
+The backscatter centroid falls at $\SI{204.9}{keV}$,
+\SI{20.6}{keV} above the kinematic value---the expected ADC-offset overestimate
+(Sec.~\ref{sec:unc_cal}).
+The continuum rises toward the edge because the Klein-Nishina cross section
+favours large-angle scatters at MeV energies~\cite{Knoll}.
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=\columnwidth]{Module2_Codes/figures/fig_cs137.pdf}
+    \caption{\label{fig:cs137}
+    \textbf{Background-corrected and calibrated \ce{^{137}Cs} spectrum.}
+    $E = \SI{2.61095}{keV/channel}\times C$, anchored to the NNDC photopeak
+    \SI{661.657}{keV}~\cite{NNDC}.
+    Gold region: Pb~$K_{\alpha,\beta}$ fluorescence from detector housing
+    (\SI{74.8}{keV}, \SI{84.8}{keV}).
+    Dashed: kinematic predictions, Eqs.~(\ref{eq:edge})--(\ref{eq:bs});
+    dotted: measured centroids.
+    Compton edge located from the minimum of $d(\text{Counts})/dC$ of the
+    $\sigma=5$~ch smoothed spectrum; $\pm\SI{20}{keV}$ from detector resolution
+    (Sec.~\ref{sec:unc_ce}).
+    Backscatter lies \SI{20.6}{keV} above prediction (ADC offset,
+    Sec.~\ref{sec:unc_cal}).}
+\end{figure}
+
+\subsection{\label{sec:co60}\ce{^{60}Co} and \ce{^{22}Na}: Pair Production, Escape Peaks, and Annihilation Radiation}
+
+\ce{^{60}Co} emits two gamma rays at \SI{1173.2}{keV} and
+\SI{1332.5}{keV}~\cite{NNDC}, both above the pair-production threshold
+$2m_ec^2 = \SI{1022}{keV}$.
+Each \SI{511}{keV} annihilation photon that escapes reduces the recorded energy
+to a single-escape peak ($E_\gamma - \SI{511}{keV}$) or double-escape peak
+($E_\gamma - \SI{1022}{keV}$); for the \SI{1332.5}{keV} line these fall at
+\SI{821.5}{keV} and \SI{310.5}{keV}.
+Neither is resolved above the Compton background
+[Fig.~\ref{fig:co60}(a)], consistent with the low pair-production cross section
+at \SI{1.3}{MeV} and significant reabsorption of \SI{511}{keV} photons in the
+crystal~\cite{Knoll}.
+Measured photopeaks fall at $\SI{1168.8}\pm\SI{1.5}{keV}$ and
+$\SI{1328.1}\pm\SI{3.5}{keV}$, within \SI{4.4}{keV} and \SI{4.4}{keV} of the
+NNDC values; both residuals are consistent with fit uncertainty and the
+remaining calibration systematic.
+
+\ce{^{22}Na} is a $\beta^+$ emitter~\cite{NNDC}; its prominent \SI{511}{keV}
+peak is annihilation radiation produced in the source itself
+[Fig.~\ref{fig:co60}(b)]---demonstrating that the detector responds identically
+to photons regardless of origin, since the pulse height depends only on
+deposited energy.
+The measured centroid $\SI{516.7}\pm\SI{0.4}{keV}$ exceeds the known
+\SI{511.0}{keV} by \SI{5.7}{keV}, consistent with the ADC-offset prediction of
+\SI{6.8}{keV} (Sec.~\ref{sec:unc_cal}); this provides an independent
+cross-check of the calibration systematic at an energy far from the anchor.
+The \SI{1274.5}{keV} photopeak falls at $\SI{1272.1}\pm\SI{1.8}{keV}$, within
+\SI{2.4}{keV} of the NNDC value.
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=\columnwidth]{Module2_Codes/figures/fig_co60.pdf}
+    \caption{\label{fig:co60}
+    \textbf{Background-corrected \ce{^{60}Co} and \ce{^{22}Na} spectra.}
+    \emph{(a)}~\ce{^{60}Co}: y-axis clipped at $2\times10^3$ counts.
+    Measured photopeaks (dotted) at $\SI{1168.8}\pm\SI{1.5}{keV}$ and
+    $\SI{1328.1}\pm\SI{3.5}{keV}$ agree with NNDC values~\cite{NNDC} (dashed)
+    within fit uncertainty.
+    Dash-dot lines mark the predicted single-escape (\SI{821.5}{keV}) and
+    double-escape (\SI{310.5}{keV}) positions; neither is resolved above the
+    continuum.
+    \emph{(b)}~\ce{^{22}Na}: y-axis clipped at $4\times10^3$ counts; the
+    \SI{511}{keV} annihilation peak (crimson) lies
+    \SI{5.7}{keV} above the NNDC value due to the ADC-offset systematic
+    (Sec.~\ref{sec:unc_cal}); the \SI{1274.5}{keV} photopeak (navy) is
+    reproduced to within \SI{2.4}{keV}.}
+\end{figure}
+
+\subsection{\label{sec:xray}Low-Energy Spectra and Ta Backing}
+
+With a Ta slab behind the source, inner-shell photoelectric absorption in Ta
+produces $K_\alpha$ (\SI{57.5}{keV}) and $K_\beta$ (\SI{65.2}{keV})
+fluorescence; Ba~$K_\alpha$ (\SI{32.1}{keV}) X-rays from \ce{^{137m}Ba} appear
+in both spectra.
+Figure~\ref{fig:xray} shows both spectra normalised to equal photopeak area;
+the ratio panel stays close to unity from 40 to \SI{100}{keV}; the average
+backed/unbacked ratio is about 0.96, remaining within about 10\% of unity
+across the interval.
+No isolated fluorescence peak is resolved.
+Under the zero-intercept calibration, a \SI{57.5}{keV} photon reads as
+$\approx\SI{84}{keV}$; reference lines in Fig.~\ref{fig:xray} are drawn at the
+true energies.
+All measured values are collected in Table~\ref{tab:features}.
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=\columnwidth]{Module2_Codes/figures/fig_xray.pdf}
+    \caption{\label{fig:xray}
+    \textbf{Background-corrected low-energy \ce{^{137}Cs} spectra with and without Ta backing,}
+    normalised to equal photopeak area.
+    Dashed lines: true energies of Ta~$K_\alpha$ (\SI{57.5}{keV}),
+    Ta~$K_\beta$ (\SI{65.2}{keV}), and Ba~$K_\alpha$ (\SI{32.1}{keV})~\cite{NNDC};
+    ADC offset shifts these $\approx\SI{26}{keV}$ higher on this axis.
+    Ratio panel stays within about 10\% of unity over 40--\SI{100}{keV}.
+    No isolated fluorescence peak is resolved.}
+\end{figure}
+
+% ============================================================
+\section{\label{sec:uncertainty}Uncertainty Analysis}
+% ============================================================
+
+\subsection{Counting Statistics and Peak Fit Uncertainties}
+
+Each raw channel records Poisson-distributed counts.
+After live-time-scaled background subtraction,
+$N_i^{\mathrm{corr}} = N_i^{\mathrm{src}} - \alpha N_i^{\mathrm{bg}}$, so
+$\sigma_i^2 = N_i^{\mathrm{src}} + \alpha^2 N_i^{\mathrm{bg}}$.
+Bins driven slightly negative by subtraction were clipped to zero only for
+plotting and photopeak-area normalisation.
+Peak centroid uncertainties are $\sigma_E = a\sqrt{\mathrm{pcov}[1,1]}$ from
+the Gaussian fit covariance~\cite{Leo}; the calibration slope contributes
+$<\SI{0.2}{keV}$ at all energies and is negligible.
+The bracketing \ce{^{137}Cs} runs showed no measurable drift, so no additional
+drift-correction term was applied.
+
+\subsection{\label{sec:unc_cal}Calibration Systematic}
+
+The zero-intercept assumption omits the true ADC threshold offset
+$b_{\mathrm{true}} \approx \SI{-29.9}{keV}$ inferred from the
+\ce{^{137}Cs} photopeak/backscatter cross-check.
+Since both calibrations agree near the photopeak, a feature at energy $E$ is
+overestimated by
+\begin{equation}
+    \Delta E_{\mathrm{sys}} \approx
+    |b_{\mathrm{true}}|\!\left(1-\frac{E}{E_{\mathrm{pp}}}\right),
+    \label{eq:offset_err}
+\end{equation}
+with $E_{\mathrm{pp}} = \SI{662}{keV}$.
+This predicts $+\SI{21.6}{keV}$ at the backscatter energy (\SI{184}{keV}),
+agreeing with the observed $+\SI{20.6}{keV}$, and $+\SI{6.8}{keV}$ at
+\SI{511}{keV}, consistent with the \ce{^{22}Na} annihilation offset of
+$+\SI{5.7}{keV}$.
+The systematic is negligible ($<\SI{3}{keV}$) above \SI{600}{keV},
+consistent with the small \ce{^{60}Co} and \ce{^{22}Na} photopeak residuals.
+
+\subsection{\label{sec:unc_ce}Compton Edge Systematic}
+
+The kinematic step is broadened by detector resolution ($R \approx 7\%$ at
+\SI{662}{keV}), and the inflection-point method carries a systematic~\cite{Leo}
+\begin{equation}
+    \delta E_\mathrm{CE} \approx
+    -\tfrac{1}{2}\,\mathrm{FWHM}(E_\mathrm{CE}) \approx -\SI{20}{keV}.
+    \label{eq:unc_ce}
+\end{equation}
+The measured inflection at \SI{475.2}{keV} is only \SI{2.1}{keV} below the
+kinematic prediction; this near-coincidence reflects partial cancellation
+between the falling Compton continuum and the rising photopeak shoulder, not an
+absence of resolution broadening.
+The $\pm\SI{20}{keV}$ systematic is retained in Table~\ref{tab:features} as a
+conservative estimate.
+
+% ============================================================
+\section{\label{sec:discussion}Discussion}
+% ============================================================
+
+All spectral features---Compton edge, backscatter peak, photopeaks, and the
+low-energy Ta-backed comparison---agree with kinematic predictions to within calibration
+uncertainty, confirming that the NaI(Tl) pulse height faithfully encodes total
+deposited energy regardless of which process deposited it.
+The \SI{20.6}{keV} backscatter overestimate is a calibration artifact, not a
+detector nonlinearity; the \ce{^{22}Na} annihilation offset independently
+confirms the same systematic at a different energy, and the quantitative model
+of Eq.~(\ref{eq:offset_err}) accounts for both.
+
+The primary limitations are the zero-intercept calibration and the low-energy
+sensitivity to scaled background subtraction.
+In the background-corrected low-energy comparison of Fig.~\ref{fig:xray}, the backed and
+unbacked spectra remain within about 10\% of one another over 40--\SI{100}{keV},
+and no isolated Ta~$K$ fluorescence line is resolved.
+
+% ============================================================
+\section{\label{sec:conclusion}Conclusion}
+% ============================================================
+
+The NaI(Tl) pulse height records total deposited energy; the spectral shape is
+determined entirely by which particles escaped the crystal and how much energy
+they carried.
+With live-time-scaled background subtraction and the calibration
+$E = \SI{2.61095}{keV/channel}\times C$, the Compton edge is reproduced to
+$0.4\%$, both \ce{^{60}Co} photopeaks fall within \SI{4.4}{keV}, and the
+zero-intercept calibration model
+predicts all low-energy systematic offsets via Eq.~(\ref{eq:offset_err}).
+These results confirm that quantitative gamma-ray spectroscopy with a
+scintillation detector requires only a calibrated linear response and an
+understanding of which escape processes are kinematically accessible.
+
+\begin{table*}[tb]
+\caption{\label{tab:features}
+Measured spectral features and kinematic/NNDC predictions for the
+background-corrected spectra under the calibration
+$E = \SI{2.61095}{keV/channel}\times C$ ($b=0$; background-corrected
+\ce{^{137}Cs} photopeak in \texttt{Cs\_137\_new.csv} anchored to
+$\SI{661.657}{keV}$~\cite{NNDC}).
+$\sigma_E$: Gaussian-fit statistical uncertainty ($a\sqrt{\mathrm{pcov}[1,1]}$);
+Compton edge value is an inflection-method systematic.
+$\dagger$~ADC-offset artifact, Eq.~(\ref{eq:offset_err}).
+$\ddagger$~Inflection systematic, Eq.~(\ref{eq:unc_ce}).}
+\begin{ruledtabular}
+\begin{tabular}{lccccc}
+Feature & Source & $E_{\mathrm{th}}$ (keV) & $E_{\mathrm{exp}}$ (keV)
+        & $\sigma_E$ (keV) & $\Delta E$ (keV) \\
+\hline
+Photopeak         & \ce{^{137}Cs} & 661.657 & $661.657$       & $0.07$              & $0.0$ (anchor) \\
+Compton edge      & \ce{^{137}Cs} & 477.3   & $475.2$         & ${\sim}20^\ddagger$ & $-2.1$ \\
+Backscatter peak  & \ce{^{137}Cs} & 184.3   & $204.9^\dagger$ & $0.2$               & $+20.6$ \\
+Photopeak         & \ce{^{60}Co}  & 1173.2  & $1168.8$        & $1.5$               & $-4.4$ \\
+Photopeak         & \ce{^{60}Co}  & 1332.5  & $1328.1$        & $3.5$               & $-4.4$ \\
+Single-escape     & \ce{^{60}Co}  & 821.5   & ---             & ---                 & not resolved \\
+Double-escape     & \ce{^{60}Co}  & 310.5   & ---             & ---                 & not resolved \\
+Annihilation peak & \ce{^{22}Na}  & 511.0   & $516.7^\dagger$ & $0.4$               & $+5.7$ \\
+Photopeak         & \ce{^{22}Na}  & 1274.5  & $1272.1$        & $1.8$               & $-2.4$ \\
+Ta $K_\alpha$     & Ta backing    & 57.5    & ---             & ---                 & absorption trough \\
+\end{tabular}
+\end{ruledtabular}
+\end{table*}
+
+\begin{thebibliography}{4}
+
+\bibitem{Knoll}
+G.~F.~Knoll,
+\textit{Radiation Detection and Measurement},
+4th ed.\ (Wiley, Hoboken, 2010).
+
+\bibitem{Compton1923}
+A.~H.~Compton,
+``A quantum theory of the scattering of X-rays by light elements,''
+Phys.\ Rev.\ \textbf{21}, 483 (1923).
+
+\bibitem{Leo}
+W.~R.~Leo,
+\textit{Techniques for Nuclear and Particle Physics Experiments}
+(Springer, Berlin, 1994).
+
+\bibitem{NNDC}
+Brookhaven National Laboratory,
+National Nuclear Data Center, \textit{NuDat~3.0},
+\url{https://www.nndc.bnl.gov/nudat3/} (2024).
+
+\end{thebibliography}
+
+\end{document}

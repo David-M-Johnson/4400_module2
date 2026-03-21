@@ -1,0 +1,25 @@
+.DS_Store
+.venv/
+.mplconfig/
+
+__pycache__/
+*.pyc
+
+# LaTeX build artifacts
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+
+# Generated report and figure outputs
+PHYS4400M2_Draft.pdf
+Module2_Codes/figures/
+Module2_Codes/Module2_Data/spectra_normalized.png
+
+# Local review caches
+review_artifacts/
+review_artifacts_rgb/
+review_figs/
